@@ -1,58 +1,63 @@
 # WP Audio Clip
 
-Inline MP3 playback with a full player or a compact play/stop button.
+Extension WordPress pour lire des fichiers MP3 dans le contenu, avec un lecteur complet ou un bouton compact de lecture et d’arrêt.
 
-## Usage
+Projet d’[Apprendrelejaponais.net](https://www.apprendrelejaponais.net/).
+
+## Utilisation
 
 ```
 [audioclip src="https://example.com/audio/sample.mp3"]
 [audioclip src="https://example.com/audio/sample.mp3" label="Écouter la phrase"]
 ```
 
-| Attribute | Required | Default   | Notes                                   |
-|-----------|----------|-----------|-----------------------------------------|
-| `src`     | yes      |           | `https` URL ending in `.mp3`            |
-| `label`   | no       | `Écouter` | Accessible name of the speaker button   |
+| Attribut | Obligatoire | Par défaut | Description |
+|---|---|---|---|
+| `src` | Oui | | URL HTTPS se terminant par `.mp3`. |
+| `label` | Non | `Écouter` | Nom accessible du bouton de lecture. |
 
-An invalid `src` (not `https`, not `.mp3`, empty) renders nothing.
+Une URL vide, sans HTTPS ou sans extension `.mp3` ne génère aucun lecteur.
 
-## Behavior
+## Fonctionnement
 
-- Clicking the speaker opens an inline panel and starts playback from the beginning.
-- The panel has play/pause and a single segmented `Normal` (1x) / `Lent` (0.7x) toggle, with the active option framed and initially normal. Changing speed restarts the sound.
-- The speed switch supports touch, Enter and Space, with its slow state exposed through `aria-checked`. Touch controls have a minimum 44px target.
-- Pitch is preserved at every speed (`preservesPitch`).
-- The `Audio` object is created on the first click: a page with many players downloads nothing until a sound is requested.
-- Only one sound plays at a time.
-- The play button fills yellow as the sound progresses.
-- A spinner replaces the play icon while the MP3 is not yet streamable (first load, speed change, stall).
-- The player keeps its own font and size inside any parent tag (headings, `strong`, `code`).
+- Un clic sur le bouton ouvre un panneau dans le texte et lance la lecture depuis le début.
+- Le panneau propose des commandes de lecture et de pause, ainsi qu’un sélecteur **Normal** (1×) ou **Lent** (0,7×). La vitesse normale est sélectionnée par défaut. L’option active est encadrée. Changer de vitesse relance la lecture.
+- Le sélecteur fonctionne au toucher et au clavier avec Entrée et Espace. L’état de la vitesse lente est indiqué par `aria-checked`. Les commandes tactiles ont une zone d’au moins 44 px.
+- La hauteur du son est conservée à chaque vitesse grâce à `preservesPitch`.
+- Le lecteur complet crée son objet `Audio` au premier clic. Une page qui contient plusieurs lecteurs attend une action de l’utilisateur pour charger un MP3.
+- Un seul fichier est lu à la fois.
+- Le bouton de lecture se remplit de jaune pour indiquer la progression.
+- Un indicateur de chargement remplace l’icône lorsque le MP3 est indisponible pour la lecture, par exemple au premier chargement, au changement de vitesse ou après une interruption du flux.
+- Le lecteur garde sa propre police et sa propre taille dans les titres et dans les éléments tels que `strong` et `code`.
 
-No library, no build step. Assets are enqueued only on pages that contain the shortcode.
+L’extension fonctionne sans bibliothèque externe et sans compilation. WordPress charge ses ressources uniquement sur les pages qui contiennent un shortcode.
 
-## Compact player
+## Lecteur compact
 
-The `audioclip-light` shortcode accepts the same `src` and `label` attributes. It renders one accessible gray button labeled `Audio`, followed by the speaker/stop icon inside the same button at normal speed, without a panel or speed controls. Place it next to the expression in article content, outside headings. The MP3 is exposed through a native audio element with `preload="none"` and [Schema.org `AudioObject`](https://schema.org/AudioObject) microdata (`name`, `contentUrl`, `encodingFormat`, `inLanguage`). The shared engine reuses the native element; it does not create a second audio player. Metadata describes the media and does not guarantee a search appearance. Stopping resets playback to the beginning. The compact and full players share one playback coordinator, so starting either stops the previous player. Audio is requested only after a click. Touch targets remain at least 44px.
+Le shortcode `audioclip-light` accepte les mêmes attributs `src` et `label`. Il affiche un bouton gris « Audio » qui contient l’icône de lecture ou d’arrêt. L’extrait est lu à vitesse normale. Place le bouton à côté de l’expression à écouter, dans le corps de l’article et en dehors des titres.
 
-## Checks
+Un élément natif `audio` avec `preload="none"` expose le MP3. Les microdonnées [Schema.org `AudioObject`](https://schema.org/AudioObject) décrivent le fichier avec `name`, `contentUrl`, `encodingFormat` et `inLanguage`.
 
-Run `php tests/shortcodes.php` and `node tests/playback.js`.
+Le moteur utilise cet élément natif pour lire l’audio au premier clic. L’arrêt remet la lecture au début. Les deux types de lecteurs partagent la même gestion de lecture, donc démarrer un extrait arrête celui qui joue déjà. La zone tactile du bouton mesure au moins 44 px.
 
-## Audio files
+## Vérifications
 
-The shortcode takes a URL, not a media ID: the WordPress installs have separate databases.
-Upload the MP3 to the media library first, then paste its URL.
+Exécuter `php tests/shortcodes.php` et `node tests/playback.js`.
 
-## Files
+## Fichiers audio
+
+Téléverse le MP3 dans la médiathèque WordPress, puis colle l’URL du fichier dans le shortcode. Une URL permet de référencer le même fichier entre des installations WordPress dont les identifiants de médias diffèrent.
+
+## Fichiers de l’extension
 
 ```
-loader.php                          plugin header, bootstrap
-app/controller/CoreController.php   shortcode, assets, markup
-js/public.js                        player behavior
-css/public.css                      player style
+loader.php                           En-tête et démarrage de l’extension
+app/controller/CoreController.php    Shortcodes, ressources et balisage
+js/public.js                         Comportement du lecteur
+css/public.css                       Style du lecteur
 ```
 
-## Requirements
+## Prérequis
 
-- WordPress with PHP 8.0 or later (`str_ends_with`).
-- Modern browser with `HTMLMediaElement.playbackRate`.
+- WordPress avec PHP 8.0 ou une version ultérieure pour `str_ends_with`.
+- Navigateur compatible avec `HTMLMediaElement.playbackRate`.
