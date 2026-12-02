@@ -40,6 +40,17 @@ Un élément natif `audio` avec `preload="none"` expose le MP3. Les microdonnée
 
 Le moteur utilise cet élément natif pour lire l’audio au premier clic. L’arrêt remet la lecture au début. Les deux types de lecteurs partagent la même gestion de lecture, donc démarrer un extrait arrête celui qui joue déjà. La zone tactile du bouton mesure au moins 44 px.
 
+## Couleurs des boutons
+
+Les boutons sont gris par défaut. Un thème peut changer la couleur du texte et des icônes avec ces variables CSS :
+
+```css
+:root {
+  --audioclip-button-color: #7451eb;
+  --audioclip-button-hover-color: #7451eb;
+}
+```
+
 ## Vérifications
 
 Exécuter `php tests/shortcodes.php` et `node tests/playback.js`.
