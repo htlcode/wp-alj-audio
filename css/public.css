@@ -89,8 +89,8 @@
 
 @media (pointer: coarse) {
 	.audioclip button {
-		min-width: 44px;
-		min-height: 44px;
+		min-width: 40px;
+		min-height: 40px;
 		touch-action: manipulation;
 	}
 }
@@ -165,7 +165,7 @@
 
 @media (pointer: coarse) {
     .audioclip--light .audioclip_play {
-        min-width: 44px;
+        min-width: 40px;
     }
 }
 
