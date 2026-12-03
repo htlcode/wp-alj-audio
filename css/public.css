@@ -36,7 +36,7 @@
 	border: 1px solid #d1d7dc;
 	border-radius: 0.25rem;
 	background-color: #fff;
-	color: var(--audioclip-button-color, #3e4143);
+	color: var(--alj-button-color, #3e4143);
 	font: inherit;
 	letter-spacing: inherit;
 	text-transform: inherit;
@@ -48,7 +48,7 @@
 .audioclip button:focus-visible {
 	border-color: #9da3a7;
 	background-color: #f7f9fa;
-	color: var(--audioclip-button-hover-color, #1c1d1f);
+	color: var(--alj-button-hover-color, #1c1d1f);
 }
 
 .audioclip button:focus-visible {

@@ -38,16 +38,16 @@ Le shortcode `audioclip-light` accepte les mêmes attributs `src` et `label`. Il
 
 Un élément natif `audio` avec `preload="none"` expose le MP3. Les microdonnées [Schema.org `AudioObject`](https://schema.org/AudioObject) décrivent le fichier avec `name`, `contentUrl`, `encodingFormat` et `inLanguage`.
 
-Le moteur utilise cet élément natif pour lire l’audio au premier clic. L’arrêt remet la lecture au début. Les deux types de lecteurs partagent la même gestion de lecture, donc démarrer un extrait arrête celui qui joue déjà. La zone tactile du bouton mesure au moins 44 px.
+Le moteur utilise cet élément natif pour lire l’audio au premier clic. L’arrêt remet la lecture au début. Les deux types de lecteurs partagent la même gestion de lecture, donc démarrer un extrait arrête celui qui joue déjà. Sur écran tactile, le bouton mesure au moins 40 px.
 
 ## Couleurs des boutons
 
-Les boutons sont gris par défaut. Un thème peut changer la couleur du texte et des icônes avec ces variables CSS :
+Les boutons sont gris par défaut. Un thème peut changer la couleur du texte et des icônes avec ces variables CSS, partagées par les plugins ALJ (audio, tracé) :
 
 ```css
 :root {
-  --audioclip-button-color: #7451eb;
-  --audioclip-button-hover-color: #7451eb;
+  --alj-button-color: #7451eb;
+  --alj-button-hover-color: #7451eb;
 }
 ```
 
