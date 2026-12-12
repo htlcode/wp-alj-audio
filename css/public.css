@@ -81,9 +81,9 @@
 
 .audioclip_speed[aria-checked="false"] .audioclip_speed_normal,
 .audioclip_speed[aria-checked="true"] .audioclip_speed_slow {
-	border-color: #70777c;
-	background-color: #fff;
-	color: #1c1d1f;
+	border-color: var(--button-primary-shadow, #70777c);
+	background-color: var(--button-primary-background, #fff);
+	color: var(--button-primary-color, #1c1d1f);
 	font-weight: 700;
 }
 
