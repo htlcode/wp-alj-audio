@@ -51,6 +51,8 @@ Les boutons sont gris par défaut. Un thème peut changer la couleur du texte et
 }
 ```
 
+Le bouton de lecture reprend le bouton principal du thème quand celui-ci définit `--button-primary-background`, `--button-primary-color` et `--button-primary-shadow` (bordure). Sans ces variables, il garde le gris et la couleur `--alj-button-*`.
+
 ## Vérifications
 
 Exécuter `php tests/shortcodes.php` et `node tests/playback.js`.

@@ -99,7 +99,7 @@
 .audioclip .audioclip_play {
 	border-color: var(--button-primary-shadow, #d1d7dc);
 	background-color: var(--button-primary-background, #fff);
-	color: var(--button-primary-color, #3e4143);
+	color: var(--button-primary-color, var(--alj-button-color, #3e4143));
 	background-image: linear-gradient(to right, #ffe98a var(--audioclip-progress, 0%), transparent var(--audioclip-progress, 0%));
 }
 
@@ -159,7 +159,7 @@
     padding: 0.25rem 0.45rem;
     border-color: var(--button-primary-shadow, #d1d7dc);
     background-color: var(--button-primary-background, #edf0f2);
-    color: var(--button-primary-color, #3e4143);
+    color: var(--button-primary-color, var(--alj-button-color, #3e4143));
     background-image: none;
 }
 
@@ -167,7 +167,7 @@
 .audioclip .audioclip_play:focus-visible {
     border-color: var(--button-primary-shadow, #9da3a7);
     background-color: var(--button-primary-background, #e1e5e8);
-    color: var(--button-primary-color, #1c1d1f);
+    color: var(--button-primary-color, var(--alj-button-hover-color, #1c1d1f));
     filter: brightness(0.95);
 }
 
